@@ -1,10 +1,25 @@
 from pathlib import Path
 
 import pytest
+from pypdf import PdfWriter
 
 from docchat.loaders import load_file, load_folder
 
 DATA = Path(__file__).parent.parent / "data"
+
+
+def test_load_blank_pdf(tmp_path):
+    path = tmp_path / "sample.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(width=72, height=72)
+    writer.write(path)
+
+    pages = load_file(path)
+
+    assert len(pages) == 1
+    assert pages[0].source == "sample.pdf"
+    assert pages[0].page == 1
+    assert pages[0].text == ""
 
 
 def test_load_folder_reads_every_markdown_file():

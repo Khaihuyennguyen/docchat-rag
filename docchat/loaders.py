@@ -18,7 +18,7 @@ class Page:
 def load_file(path: Path) -> list[Page]:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        reader = PdfReader(str(Path))
+        reader = PdfReader(str(path))
         return [
             Page(path.name, number, page.extract_text() or "")
             for number, page in enumerate(reader.pages, start=1)
